@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Resultado da Contagem</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Milk<span>Bot</span></h1>
+    <h2>Contagem finalizada</h2>
+
+    <p><strong>Data:</strong> {{ data_hora }}</p>
+
+    {% set categorias = [
+        "Curva A",
+        "Curva B",
+        "Suflair",
+        "Copos",
+        "Tampas",
+        "Essenciais",
+        "Caldas",
+        "Alcoólicos"
+    ] %}
+
+    <div id="relatorio">
+
+        <h3>CONTAGEM WEST PLAZA</h3>
+
+        {% for categoria in categorias %}
+
+            <h4>{{ categoria }}</h4>
+
+            {% for produto in produtos %}
+
+                {% if produto[2] == categoria %}
+
+                    <p>
+                        {{ produto[1] }} -
+                        {{ quantidades.get(produto[0]|string) }}
+                    </p>
+
+                {% endif %}
+
+            {% endfor %}
+
+        {% endfor %}
+
+    </div>
+
+    <button onclick="compartilharWhatsApp()" class="whatsapp">
+        🟢 Compartilhar no WhatsApp
+    </button>
+
+    <a href="/" class="nova-contagem">
+        Fazer nova contagem
+    </a>
+
+</div>
+
+
+<script>
+
+function compartilharWhatsApp() {
+
+    const relatorio = document.getElementById("relatorio").innerText;
+
+    const mensagem = encodeURIComponent(relatorio);
+
+    const url = "https://wa.me/?text=" + mensagem;
+
+    window.open(url, "_blank");
+}
+
+</script>
+
+</body>
+
+</html>

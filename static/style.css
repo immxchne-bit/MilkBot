@@ -1,0 +1,238 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+
+    background-image: url("/static/vaquinha.png");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    padding: 20px 12px;
+}
+
+.card {
+    width: 100%;
+    max-width: 720px;
+
+    background: rgba(255, 255, 255, 0.97);
+
+    border-radius: 24px;
+    padding: 24px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+    margin: 0 auto;
+}
+
+h1 {
+    text-align: center;
+    margin: 0;
+
+    font-size: 44px;
+}
+
+h1 span {
+    color: #e85c91;
+}
+
+h2 {
+    text-align: center;
+    margin-top: 4px;
+    margin-bottom: 24px;
+
+    font-size: 22px;
+}
+
+.categoria {
+    margin-bottom: 12px;
+}
+
+.categoria summary {
+    background: #f9dbe6;
+
+    padding: 15px 16px;
+
+    border-radius: 12px;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    list-style: none;
+}
+
+.categoria summary::-webkit-details-marker {
+    display: none;
+}
+
+.seta {
+    font-size: 22px;
+    transition: transform 0.2s;
+}
+
+.categoria[open] .seta {
+    transform: rotate(180deg);
+}
+
+.grade-produtos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px 18px;
+
+    padding: 18px 4px;
+}
+
+.produto {
+    display: flex;
+    flex-direction: column;
+
+    gap: 6px;
+}
+
+.produto label {
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.produto input {
+    width: 100%;
+
+    padding: 14px;
+
+    border: 2px solid #f3a8c2;
+    border-radius: 10px;
+
+    font-size: 17px;
+
+    background: white;
+}
+
+.produto input:focus {
+    outline: none;
+    border-color: #e85c91;
+}
+
+button {
+    width: 100%;
+
+    padding: 16px;
+
+    margin-top: 18px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #e85c91;
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.whatsapp {
+    background: #25D366;
+}
+
+.nova-contagem {
+    display: block;
+
+    text-align: center;
+
+    margin-top: 15px;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background: #f1f1f1;
+
+    color: #222;
+
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#relatorio h3 {
+    text-align: center;
+}
+
+#relatorio h4 {
+    background: #f9dbe6;
+
+    padding: 10px 12px;
+
+    border-radius: 10px;
+
+    margin-bottom: 8px;
+}
+
+#relatorio p {
+    margin: 6px 0;
+}
+
+
+/* CELULAR */
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+        background-attachment: scroll;
+    }
+
+    .card {
+        padding: 18px;
+
+        border-radius: 18px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    .grade-produtos {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+    }
+
+    .categoria summary {
+        font-size: 17px;
+
+        padding: 14px;
+    }
+
+    .produto input {
+        font-size: 18px;
+
+        padding: 15px;
+    }
+
+    button {
+        font-size: 17px;
+
+        padding: 16px;
+    }
+}

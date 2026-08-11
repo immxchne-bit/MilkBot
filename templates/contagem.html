@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MilkBot - West Plaza</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>Milk<span>Bot</span></h1>
+    <h2>Contagem West Plaza</h2>
+
+    <form method="POST">
+
+        {% set categorias = [
+            "Curva A",
+            "Curva B",
+            "Suflair",
+            "Copos",
+            "Tampas",
+            "Essenciais",
+            "Caldas",
+            "Alcoólicos"
+        ] %}
+
+        {% for categoria in categorias %}
+
+    <details class="categoria">
+
+        <summary>
+            <span>{{ categoria }}</span>
+            <span class="seta">⌄</span>
+        </summary>
+
+        <div class="grade-produtos">
+
+                    {% for produto in produtos %}
+
+                        {% if produto[2] == categoria %}
+
+                            <div class="produto">
+
+                                <label>
+                                    {{ produto[1] }}
+                                </label>
+
+                                <input
+                                    type="number"
+                                    name="{{ produto[0] }}"
+                                    step="0.5"
+                                    placeholder="Qtd"
+                                    required
+                                >
+
+                            </div>
+
+                        {% endif %}
+
+                    {% endfor %}
+
+                  </div>
+
+    </details>
+
+        {% endfor %}
+
+        <button type="submit">
+            FINALIZAR CONTAGEM
+        </button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
